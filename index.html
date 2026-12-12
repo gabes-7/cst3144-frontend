@@ -13,13 +13,15 @@
         <h2>{{ lesson.location }}</h2>
         <h2>Price: £{{ lesson.price }}</h2>
         <h2>Spaces left: {{ lesson.space}}</h2>
+        <img :src="lesson.image" :alt="lesson.imageAlt" width="240">
     </section>
 
     <script>
         Vue.createApp({
             data() {
                 return {
-                    lesson: { topic: "Beatmaking in FL Studio", location:"Wembley", price:20, space:5 }
+                    lesson: { topic: "Beatmaking in FL Studio", location:"Wembley", price:20, space:5, image: "images/beatmaking.png",
+imageAlt: "Beat arrangement in FL Studio"  }
                     
                 }
             }
