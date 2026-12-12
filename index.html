@@ -1,0 +1,29 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>After School Studio</title>
+    <script src="https://unpkg.com/vue@3/dist/vue.global.js"></script>
+</head>
+<body>
+    <h1>After School Studio</h1>
+    <section id="app">
+        <h2>{{ lesson.topic }}</h2>
+        <h2>{{ lesson.location }}</h2>
+        <h2>Price: £{{ lesson.price }}</h2>
+        <h2>Spaces left: {{ lesson.space}}</h2>
+    </section>
+
+    <script>
+        Vue.createApp({
+            data() {
+                return {
+                    lesson: { topic: "Beatmaking in FL Studio", location:"Wembley", price:20, space:5 }
+                    
+                }
+            }
+        }).mount("#app")
+    </script>
+</body>
+</html>
