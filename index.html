@@ -44,6 +44,12 @@
                     <button @click="removeFromCart(lesson)">Remove one</button>
                 </li>
             </ul>
+            <h2>Checkout</h2>
+                <label for="customer-name">Name</label>
+                <input id="customer-name" type="text" v-model="customerName">
+                <label for="customer-phone">Phone</label>
+                <input id="customer-phone" type="tel" v-model="customerPhone">
+                <button type="button" :disabled="!canCheckout">Checkout</button>
         </div>
     </section>
 
@@ -53,6 +59,8 @@
                 return {
                     cart: [],
                     showCart: false,
+                    customerName: "",
+                    customerPhone: "",
                     sortBy: "price",
                     sortOrder: "asc",
                     lessons: [{ 
@@ -173,6 +181,11 @@
                 },
                 cartLessons() {
                     return this.lessons.filter(lesson => this.cart.includes(lesson.id))
+                },
+                canCheckout() {
+                    const validName = /^[A-Za-z]+$/.test(this.customerName)
+                    const validPhone = /^[0-9]+$/.test(this.customerPhone)
+                    return this.cart.length > 0 && validName && validPhone
                 }
             },
             methods: {
