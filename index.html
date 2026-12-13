@@ -9,6 +9,10 @@
 <body>
     <h1>After School Studio</h1>
     <section id="app">
+        <button @click="showCart = !showCart" :disabled="!showCart && cart.length === 0">
+            {{ showCart ? "Back to Lesson" : "Shopping Cart (" + cart.length + ")"}}
+        </button>
+        <div v-if="!showCart">
         <label for="sort-by"> Sort by: </label>
         <select id="sort-by" v-model="sortBy">
             <option value="location">Location</option>
@@ -27,13 +31,28 @@
         <h2>Price: £{{ lesson.price }}</h2>
         <h2>Spaces left: {{ lesson.space}}</h2>
         <img :src="lesson.image" :alt="lesson.imageAlt" width="240">
+        <button @click="addToCart(lesson)" :disabled="lesson.space <= 0">
+            Add to Cart
+        </button>
         </article>
+        </div>
+        <div v-else>
+            <h2>Shopping Cart</h2>
+            <ul>
+                <li v-for="lesson in cartLessons" :key="lesson.id">
+                    {{ lesson.topic }} - Quantity: {{ cartQuatity(lesson) }}
+                    <button @click="removeFromCart(lesson)">Remove one</button>
+                </li>
+            </ul>
+        </div>
     </section>
 
     <script>
         Vue.createApp({
             data() {
                 return {
+                    cart: [],
+                    showCart: false,
                     sortBy: "price",
                     sortOrder: "asc",
                     lessons: [{ 
@@ -151,6 +170,27 @@
                         }
                         return first.localeCompare(second) * orderMultiplier
                     })
+                },
+                cartLessons() {
+                    return this.lessons.filter(lesson => this.cart.includes(lesson.id))
+                }
+            },
+            methods: {
+                addToCart(lesson){
+                    if (lesson.space >0){
+                        this.cart.push(lesson.id)
+                        lesson.space--
+                    }
+                },
+                cartQuatity(lesson) {
+                    return this.cart.filter(id => id === lesson.id).length
+                },
+                removeFromCart(lesson){
+                    const index = this.cart.indexOf(lesson.id)
+                    if (index >= 0) {
+                        this.cart.splice(index, 1)
+                        lesson.space++
+                    }
                 }
             }
         }).mount("#app")
