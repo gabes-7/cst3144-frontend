@@ -9,7 +9,7 @@
 <body>
     <h1>After School Studio</h1>
     <section id="app">
-        <article v-for="lesson in lessons" :key="lesson.id">
+        <article v-for="lesson in sortedLessons" :key="lesson.id">
         <h2>{{ lesson.topic }}</h2>
         <h2>{{ lesson.location }}</h2>
         <h2>Price: £{{ lesson.price }}</h2>
@@ -123,6 +123,12 @@
                     },
 ]
                     
+                }
+            },
+            computed: {
+                sortedLessons() {
+                    return [...this.lessons].sort((a,b) => a.price - b.price)
+
                 }
             }
         }).mount("#app")
