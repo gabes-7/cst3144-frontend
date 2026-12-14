@@ -49,7 +49,7 @@
                 <input id="customer-name" type="text" v-model="customerName">
                 <label for="customer-phone">Phone</label>
                 <input id="customer-phone" type="tel" v-model="customerPhone">
-                <button type="button" :disabled="!canCheckout">Checkout</button>
+                <button type="button" :disabled="!canCheckout" @click="submitOrder">Checkout</button>
         </div>
     </section>
 
@@ -93,6 +93,30 @@
                 }
             },
             methods: {
+                async submitOrder() {
+                    const order = {
+                        name: this.customerName,
+                        phone: this.customerPhone,
+                        lessons: this.cartLessons.map(lesson => ({
+                            id: lesson.id,
+                            quantity: this.cartQuatity(lesson)
+                        }))
+                    };
+                        
+                    const url = "https://m00966597-backend.onrender.com/orders";
+                    const options = {
+                        method: "POST",
+                        headers: { "Content-Type": "application/json" },
+                        body: JSON.stringify(order)
+                    }
+                        const response = await fetch(url,options);
+                        if (!response.ok) {
+                            alert("Order failed: " + response.status);
+                            return;
+                    }
+                    this.cart = [];
+                    alert("Order submitted.");
+                },
                 async fetchLessons() {
                     const url = "https://m00966597-backend.onrender.com/lessons"
                     const response = await fetch(url)
